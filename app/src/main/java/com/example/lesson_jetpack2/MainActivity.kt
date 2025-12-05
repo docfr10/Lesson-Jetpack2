@@ -4,10 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import com.example.lesson_jetpack2.ui.theme.LessonJetpack2Theme
 
 class MainActivity : ComponentActivity() {
@@ -20,20 +23,20 @@ class MainActivity : ComponentActivity() {
             // Вызов функции с настройками темы приложения
             LessonJetpack2Theme {
                 // Контейнер Scaffold задает границы экрана телефона для элементов
+                // Является "фундаметом" для дальнейшего построения интерфейса
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // Текстовый элемент
-                    Text("Текстовый элемент")
+                    Column(
+                        modifier = // Задаем родительскому контейнеру отступ для всего его дочерних элементов
+                            Modifier
+                                .padding(innerPadding)
+                                .background(Color.Blue)
+                    ) {
+                        Screen1()
+
+                        Screen2()
+                    }
                 }
             }
         }
     }
 }
-
-
-
-
-
-
-
-
-
